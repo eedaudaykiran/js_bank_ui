@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBank + Store</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- TOP NAV -->
+    <div class="top-nav">
+        <div class="top-left">
+            <i class="fa-solid fa-building-columns"></i> NeoBank
+        </div>
+        <div class="top-right">
+            <i class="fa-solid fa-bell" onclick="showNotifications()"></i>
+            <i class="fa-solid fa-moon" id="themeToggle" onclick="toggleTheme()"></i>
+
+            <div class="profile-wrapper">
+                <img src="" id="avatarImg" class="avatar" onclick="toggleProfileMenu()">
+                <div class="profile-menu" id="profileMenu">
+                    <p id="profileName">User</p>
+                    <hr>
+                    <button onclick="showProfile()">Profile</button>
+                    <button onclick="showEditProfile()">Edit Profile</button>
+                    <button onclick="showChangePin()">Change PIN</button>
+                    <button onclick="showSettings()">Settings</button>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="container" id="loginPage">
+        <div class="card">
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Enter username">
+            <input type="password" id="loginPassword" placeholder="Set 4-digit PIN">
+            <button onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="container" id="dashboard" style="display:none;">
+
+        <div class="card">
+            <h3>Welcome, <span id="user"></span> 👋</h3>
+            <p>Current Balance</p>
+            <div class="balance">₹ <span id="balance">0</span></div>
+        </div>
+
+        <!-- ADD MONEY -->
+        <div class="card" id="addBox">
+            <h3>Add Money</h3>
+            <input type="number" id="addAmount" placeholder="Enter amount">
+            <button onclick="addMoney()">Add</button>
+        </div>
+
+        <!-- TRANSFER -->
+        <div class="card" id="transferBox" style="display:none;">
+            <h3>Transfer Money</h3>
+            <input type="text" id="toUser" placeholder="To user">
+            <input type="number" id="transferAmount" placeholder="Amount">
+            <button onclick="secureTransfer()">Transfer</button>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="card" id="historyBox" style="display:none;">
+            <h3>Transaction History</h3>
+            <ul id="history"></ul>
+            <button onclick="shareTransactions()">Share Transactions</button>
+        </div>
+
+        <!-- STORE -->
+        <div class="card" id="storeBox" style="display:none;">
+            <h3>Mini Store</h3>
+            <div id="storeProducts"></div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="card" id="profileBox" style="display:none;">
+            <h3>Profile</h3>
+            <p><b>Username:</b> <span id="profileUsername"></span></p>
+            <p><b>Account Type:</b> Savings</p>
+            <p><b>Status:</b> Active</p>
+        </div>
+
+        <!-- EDIT PROFILE -->
+        <div class="card" id="editProfileBox" style="display:none;">
+            <h3>Edit Profile</h3>
+            <img id="previewAvatar" class="avatar big-avatar">
+            <input type="file" id="avatarInput" accept="image/*" onchange="uploadAvatar()">
+            <input type="text" id="editUsername" placeholder="New Username">
+            <button onclick="saveProfile()">Save Changes</button>
+        </div>
+
+        <!-- CHANGE PIN -->
+        <div class="card" id="changePinBox" style="display:none;">
+            <h3>Change PIN</h3>
+            <input type="password" id="oldPin" placeholder="Old PIN">
+            <input type="password" id="newPin" placeholder="New PIN">
+            <input type="password" id="confirmPin" placeholder="Confirm New PIN">
+            <button onclick="changePin()">Update PIN</button>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="card" id="notificationsBox" style="display:none;">
+            <h3>Notifications</h3>
+            <ul id="notificationsList"></ul>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="card" id="settingsBox" style="display:none;">
+            <h3>Settings</h3>
+            <button onclick="toggleTheme()">Toggle Theme</button>
+            <button onclick="clearAllData()">Clear All Data</button>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav" id="bottomNav" style="display:none;">
+        <div class="nav-item active" onclick="showHome()">
+            <i class="fa-solid fa-house"></i> Home
+        </div>
+        <div class="nav-item" onclick="showAdd()">
+            <i class="fa-solid fa-circle-plus"></i> Add
+        </div>
+        <div class="nav-item" onclick="showTransfer()">
+            <i class="fa-solid fa-paper-plane"></i> Transfer
+        </div>
+        <div class="nav-item" onclick="showHistory()">
+            <i class="fa-solid fa-clock-rotate-left"></i> History
+        </div>
+        <div class="nav-item" onclick="showStore()">
+            <i class="fa-solid fa-cart-shopping"></i> Store
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

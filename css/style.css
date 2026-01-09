@@ -1,0 +1,236 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    padding-bottom: 80px;
+}
+
+/* TOP NAV */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #0f2027;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.top-left {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.top-left i {
+    color: #00c6ff;
+    margin-right: 6px;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* PROFILE */
+.profile-wrapper {
+    position: relative;
+}
+
+.profile-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: #203a43;
+    padding: 10px;
+    border-radius: 10px;
+    width: 160px;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.profile-menu p {
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.profile-menu button {
+    width: 100%;
+    margin: 5px 0;
+    padding: 6px;
+    border: none;
+    border-radius: 5px;
+    background: #00c6ff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* AVATAR */
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #00c6ff;
+}
+
+.big-avatar {
+    width: 80px;
+    height: 80px;
+    display: block;
+    margin: 10px auto;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 400px;
+    margin: auto;
+    padding: 80px 20px 20px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* INPUT / BUTTON */
+input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BALANCE */
+.balance {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* LIST */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: rgba(255, 255, 255, 0.1);
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: #0f2027;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.nav-item {
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.nav-item i {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: #00c6ff;
+}
+
+/* STORE */
+#storeProducts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.product-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: contain;
+}
+
+.product-card button {
+    margin-top: 5px;
+    padding: 6px;
+    font-size: 12px;
+}
+
+/* LIGHT MODE */
+body.light-mode {
+    background: #f2f4f8;
+    color: #000;
+}
+
+body.light-mode .top-nav,
+body.light-mode .bottom-nav {
+    background: #ffffff;
+    color: #000;
+}
+
+body.light-mode .card {
+    background: #ffffff;
+    color: #000;
+}
+
+body.light-mode input {
+    background: #f2f2f2;
+    color: #000;
+}
+
+body.light-mode button {
+    background: #007bff;
+    color: white;
+}
+
+body.light-mode .nav-item {
+    color: #000;
+}
+
+body.light-mode .nav-item.active {
+    color: #007bff;
+}
